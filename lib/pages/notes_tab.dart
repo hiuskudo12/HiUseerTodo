@@ -23,7 +23,7 @@ class _NotesPageState extends State<NotesPage> {
   List<NoteItem> _notes = [
     NoteItem(
       id: '1',
-      content: "🐾Chào mừng bạn đến với Pet Todo!",
+      content: "Chào mừng bạn đến với HiUseer Todo!",
       time: DateTime.now(),
     ),
   ];
@@ -153,7 +153,7 @@ class _NotesPageState extends State<NotesPage> {
                   child: _notes.isEmpty
                       ? const Center(
                           child: Text(
-                            "Chưa có ghi chú nào 🐾",
+                            "Chưa có ghi chú nào",
                             style: TextStyle(color: Colors.grey),
                           ),
                         )

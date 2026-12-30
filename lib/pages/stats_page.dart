@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../models/todo_model.dart';
 
@@ -11,7 +12,7 @@ class StatsPage extends StatefulWidget {
 
 class _StatsPageState extends State<StatsPage> {
   int _selectedType = 0;
-  static const Color myColor = Colors.blue;
+  static const Color myColor = AppColors.brand;
   // static const Color myColorLight = Color(0x26C35CEC);
 
   @override
@@ -47,7 +48,7 @@ class _StatsPageState extends State<StatsPage> {
                   const SizedBox(height: 40),
                   Container(
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: Theme.of(context).cardTheme.color,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: ExpansionTile(
