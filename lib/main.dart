@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'pages/login_page.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   runApp(const MyApp());
@@ -21,34 +22,12 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    const Color lightColor = Color(0xFFF3E5F5);
-    const Color darkColor = Color(0xFF1A1125);
-
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'HiUseer Todo',
 
-      theme: ThemeData(
-        useMaterial3: true,
-        brightness: Brightness.light,
-        colorSchemeSeed: const Color.fromARGB(255, 58, 166, 183),
-
-        scaffoldBackgroundColor: lightColor,
-
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color.fromARGB(255, 80, 184, 236),
-          foregroundColor: Colors.white,
-          elevation: 0,
-        ),
-      ),
-
-      darkTheme: ThemeData(
-        useMaterial3: true,
-        brightness: Brightness.dark,
-        colorSchemeSeed: const Color.fromARGB(255, 85, 185, 235),
-
-        scaffoldBackgroundColor: darkColor,
-      ),
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
 
       themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
 

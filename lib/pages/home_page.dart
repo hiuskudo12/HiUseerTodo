@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
@@ -22,7 +23,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int _currentDrawerIndex = -1;
-  static const Color myColor = Colors.blue;
+  static const Color myColor = AppColors.brand;
 
   String getGreeting() {
     var hour = DateTime.now().hour;
@@ -64,7 +65,12 @@ class _HomePageState extends State<HomePage> {
               letterSpacing: 1.1,
             ),
           ),
-          const SizedBox(height: 60),
+          const SizedBox(height: 32),
+          FilledButton.icon(
+            onPressed: () => setState(() => _currentDrawerIndex = 0),
+            icon: const Icon(Icons.checklist_rounded),
+            label: const Text("Xem công việc của bạn"),
+          ),
         ],
       ),
     );
@@ -233,7 +239,7 @@ class EmilyProfilePage extends StatefulWidget {
 }
 
 class _EmilyProfilePageState extends State<EmilyProfilePage> {
-  static const Color emilyPurple = Color.fromARGB(255, 88, 178, 234);
+  static const Color emilyPurple = AppColors.brand;
   bool _isEditing = false;
   final ImagePicker _picker = ImagePicker();
 

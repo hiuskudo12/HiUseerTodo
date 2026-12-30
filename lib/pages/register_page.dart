@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -49,7 +50,7 @@ class _RegisterPageState extends State<RegisterPage> {
       backgroundColor: uniformBg,
       appBar: AppBar(
         title: const Text("Đăng Ký"),
-        backgroundColor: const Color.fromARGB(255, 92, 193, 236),
+        backgroundColor: AppColors.brand,
         foregroundColor: Colors.white,
         elevation: 0,
       ),
@@ -95,14 +96,14 @@ class _RegisterPageState extends State<RegisterPage> {
                 Radio(
                   value: "Nam",
                   groupValue: gender,
-                  activeColor: const Color.fromARGB(255, 92, 226, 236),
+                  activeColor: AppColors.brand,
                   onChanged: (v) => setState(() => gender = v.toString()),
                 ),
                 const Text("Nam"),
                 Radio(
                   value: "Nữ",
                   groupValue: gender,
-                  activeColor: const Color.fromARGB(255, 92, 221, 236),
+                  activeColor: AppColors.brand,
                   onChanged: (v) => setState(() => gender = v.toString()),
                 ),
                 const Text("Nữ"),
@@ -115,7 +116,7 @@ class _RegisterPageState extends State<RegisterPage> {
               trailing: Text(
                 "$birthYear",
                 style: const TextStyle(
-                  color: Color.fromARGB(255, 92, 193, 236),
+                  color: AppColors.brand,
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
                 ),
@@ -135,7 +136,7 @@ class _RegisterPageState extends State<RegisterPage> {
               height: 50,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color.fromARGB(255, 92, 193, 236),
+                  backgroundColor: AppColors.brand,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),

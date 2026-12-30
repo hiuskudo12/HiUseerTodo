@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class AuthorPage extends StatelessWidget {
@@ -7,7 +8,7 @@ class AuthorPage extends StatelessWidget {
   Widget build(BuildContext context) {
     bool isDark = Theme.of(context).brightness == Brightness.dark;
 
-    const Color myColor = Color.fromARGB(255, 33, 174, 229);
+    const Color myColor = AppColors.brand;
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -17,9 +18,7 @@ class AuthorPage extends StatelessWidget {
             padding: const EdgeInsets.all(25),
             margin: const EdgeInsets.all(25),
             decoration: BoxDecoration(
-              color: isDark
-                  ? const Color.fromARGB(255, 1, 39, 21)
-                  : const Color(0xFFF3E5F5),
+              color: Theme.of(context).cardTheme.color,
               borderRadius: BorderRadius.circular(30),
               boxShadow: [
                 BoxShadow(
@@ -45,7 +44,7 @@ class AuthorPage extends StatelessWidget {
                   padding: const EdgeInsets.all(4),
                   decoration: const BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Color.fromARGB(255, 0, 183, 255),
+                    color: AppColors.brand,
                   ),
                   child: const CircleAvatar(
                     radius: 60,
@@ -72,19 +71,14 @@ class AuthorPage extends StatelessWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color.fromARGB(
-                      255,
-                      255,
-                      0,
-                      13,
-                    ).withValues(alpha: 0.1),
+                    color: AppColors.brand.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(15),
                   ),
                   child: const Text(
                     "MSV: 23T1020165",
                     style: TextStyle(
                       fontSize: 16,
-                      color: Colors.lightBlueAccent,
+                      color: AppColors.brand,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 1.1,
                     ),
@@ -109,7 +103,7 @@ class AuthorPage extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 15,
                     fontStyle: FontStyle.italic,
-                    color: Colors.lightBlueAccent,
+                    color: AppColors.brand,
                   ),
                 ),
               ],

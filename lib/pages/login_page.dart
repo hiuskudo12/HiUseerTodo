@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 import 'home_page.dart';
@@ -20,7 +21,7 @@ class _LoginPageState extends State<LoginPage> {
   final user = TextEditingController();
   final pass = TextEditingController();
 
-  static const Color myColor = Colors.blue;
+  static const Color myColor = AppColors.brand;
 
   Future<void> _handleApiLogin() async {
     String inputUser = user.text.trim();
@@ -92,16 +93,16 @@ class _LoginPageState extends State<LoginPage> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 // Logo Icon
-                const Icon(Icons.account_circle, size: 80, color: myColor),
+                const Icon(Icons.task_alt_rounded, size: 72, color: myColor),
                 const SizedBox(height: 10),
                 const Text(
-                  "Welcome to HiUseer Todo",
+                  "Chào mừng đến HiUseer Todo",
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
                     color: myColor,
-                    letterSpacing: 2,
+                    height: 1.3,
                   ),
                 ),
                 const SizedBox(height: 40),
@@ -110,16 +111,10 @@ class _LoginPageState extends State<LoginPage> {
                 TextField(
                   controller: user,
                   decoration: InputDecoration(
-                    hintText: "Username",
+                    labelText: "Tên đăng nhập",
                     prefixIcon: const Icon(
                       Icons.person_outline,
                       color: myColor,
-                    ),
-                    filled: true,
-                    fillColor: myColor.withValues(alpha: 0.05),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide.none,
                     ),
                   ),
                 ),
@@ -130,14 +125,8 @@ class _LoginPageState extends State<LoginPage> {
                   controller: pass,
                   obscureText: true,
                   decoration: InputDecoration(
-                    hintText: "Password",
+                    labelText: "Mật khẩu",
                     prefixIcon: const Icon(Icons.lock_outline, color: myColor),
-                    filled: true,
-                    fillColor: myColor.withValues(alpha: 0.05),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide.none,
-                    ),
                   ),
                 ),
                 const SizedBox(height: 30),
@@ -156,7 +145,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     onPressed: _handleApiLogin,
                     child: const Text(
-                      "ĐĂNG NHẬP",
+                      "Đăng nhập",
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,

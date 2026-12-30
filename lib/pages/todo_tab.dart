@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import '../models/todo_model.dart';
+import '../theme/app_theme.dart';
 
 class TodoTab extends StatelessWidget {
   final List<Todo> todos;
@@ -19,7 +20,7 @@ class TodoTab extends StatelessWidget {
     required Widget drawer,
   });
 
-  static const Color myColor = Colors.blue;
+  static const Color myColor = AppColors.brand;
 
   String formatDateTime(DateTime d) {
     return "${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year} - ${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}";
@@ -29,12 +30,11 @@ class TodoTab extends StatelessWidget {
     final TextEditingController _taskController = TextEditingController();
     DateTime selectedDate = DateTime.now();
     DateTime selectedTime = DateTime.now();
-    bool isDark = Theme.of(context).brightness == Brightness.dark;
 
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: isDark ? const Color(0xFF1E1E1E) : Colors.white,
+      useSafeArea: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
       ),
@@ -108,9 +108,9 @@ class TodoTab extends StatelessWidget {
                   ),
                 ),
                 onPressed: () {
-                  if (_taskController.text.isNotEmpty) {
+                  if (_taskController.text.trim().isNotEmpty) {
                     onAdd(
-                      _taskController.text,
+                      _taskController.text.trim(),
                       DateTime(
                         selectedDate.year,
                         selectedDate.month,
@@ -123,7 +123,7 @@ class TodoTab extends StatelessWidget {
                   }
                 },
                 child: const Text(
-                  "XÁC NHẬN",
+                  "Thêm công việc",
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
@@ -163,58 +163,96 @@ class TodoTab extends StatelessWidget {
     );
   }
 
+  Widget _buildSummary(BuildContext context) {
+    final done = todos.where((t) => t.done).length;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 4, 4, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Đã xong $done/${todos.length} công việc",
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const SizedBox(height: 10),
+          LinearProgressIndicator(
+            value: done / todos.length,
+            minHeight: 8,
+            borderRadius: BorderRadius.circular(8),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildItem(BuildContext context, Todo t) {
+    final scheme = Theme.of(context).colorScheme;
+    final late = !t.done && t.time.isBefore(DateTime.now());
+    final dark = scheme.brightness == Brightness.dark;
+    final timeColor = late
+        ? (dark ? const Color(0xFFFDBA74) : AppColors.accent)
+        : scheme.onSurfaceVariant;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        onTap: () => onEdit(t),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        leading: Checkbox(value: t.done, onChanged: (v) => onToggle(t, v)),
+        title: Text(
+          t.title,
+          style: TextStyle(
+            fontWeight: FontWeight.w600,
+            color: t.done ? scheme.onSurfaceVariant : scheme.onSurface,
+            decoration: t.done ? TextDecoration.lineThrough : null,
+          ),
+        ),
+        subtitle: Text(
+          "${late ? 'Quá hạn: ' : ''}${formatDateTime(t.time)}",
+          style: TextStyle(color: timeColor),
+        ),
+        trailing: IconButton(
+          tooltip: "Xóa công việc",
+          icon: Icon(Icons.delete_outline, color: scheme.error),
+          onPressed: () => onDelete(t),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final Color bg = Theme.of(context).scaffoldBackgroundColor;
     return Scaffold(
-      backgroundColor: bg,
-      body: todos.isEmpty
-          ? const Center(child: Text("Chưa có công việc nào!"))
-          : ListView.builder(
-              padding: const EdgeInsets.all(12),
-              itemCount: todos.length,
-              itemBuilder: (context, i) {
-                final t = todos[i];
-                return Card(
-                  elevation: 0.5,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(15),
+      body: SafeArea(
+        child: todos.isEmpty
+            ? const Center(
+                child: Padding(
+                  padding: EdgeInsets.all(32),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.task_alt, size: 64, color: myColor),
+                      SizedBox(height: 16),
+                      Text(
+                        "Chưa có công việc nào.\nNhấn “Thêm việc” để bắt đầu.",
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
                   ),
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => onEdit(t),
-                    child: ListTile(
-                      leading: Checkbox(
-                        value: t.done,
-                        activeColor: myColor,
-                        onChanged: (v) => onToggle(t, v),
-                      ),
-                      title: Text(
-                        t.title,
-                        style: TextStyle(
-                          decoration: t.done
-                              ? TextDecoration.lineThrough
-                              : null,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      subtitle: Text(formatDateTime(t.time)),
-                      trailing: IconButton(
-                        icon: const Icon(
-                          Icons.delete_outline,
-                          color: Colors.redAccent,
-                        ),
-                        onPressed: () => onDelete(t),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: myColor,
+                ),
+              )
+            : ListView.builder(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+                itemCount: todos.length + 1,
+                itemBuilder: (context, i) => i == 0
+                    ? _buildSummary(context)
+                    : _buildItem(context, todos[i - 1]),
+              ),
+      ),
+      floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showAddDialog(context),
-        child: const Icon(Icons.add, color: Colors.white),
+        icon: const Icon(Icons.add),
+        label: const Text("Thêm việc"),
       ),
     );
   }

@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 import 'todo_tab.dart';
@@ -20,7 +21,7 @@ class _MainAppScreenState extends State<MainAppScreen>
 
   bool _isLoadingApi = false;
 
-  static const Color myColor = Colors.blue;
+  static const Color myColor = AppColors.brand;
 
   @override
   bool get wantKeepAlive => true;
